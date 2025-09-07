@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration scan="true">
+
+    <!-- ========== Appenders ========== -->
+    <!-- Application Logs -->
+    <appender name="APPLICATION" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>logs/application/app.log</file>
+        <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+            <fileNamePattern>logs/application/app.%d{yyyy-MM-dd}.log</fileNamePattern>
+            <maxHistory>30</maxHistory>
+        </rollingPolicy>
+        <encoder>
+            <pattern>%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <!-- ERROR Logs -->
+    <!-- ❌ PROBLEM: ERROR was defined twice before.
+         ✅ FIX: Keep only one ERROR appender.
+         If you need another error-like category, use a unique name (e.g., ERROR_DB, ERROR_SECURITY). -->
+    <appender name="ERROR_TEST" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>logs/ERROR/ERROR.log</file>
+        <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+            <fileNamePattern>logs/ERROR/ERROR.%d{yyyy-MM-dd}.log</fileNamePattern>
+            <maxHistory>30</maxHistory>
+        </rollingPolicy>
+        <encoder>
+            <pattern>%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <!-- Security Logs -->
+    <!-- ⚠️ NOTE: Every appender name MUST be unique (SECURITY, AUDIT, etc.). -->
+    <appender name="SECURITY" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>logs/security/security.log</file>
+        <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+            <fileNamePattern>logs/security/security.%d{yyyy-MM-dd}.log</fileNamePattern>
+            <maxHistory>30</maxHistory>
+        </rollingPolicy>
+        <encoder>
+            <pattern>%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <!-- Audit Logs -->
+    <appender name="AUDIT" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>logs/audit/audit.log</file>
+        <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+            <fileNamePattern>logs/audit/audit.%d{yyyy-MM-dd}.log</fileNamePattern>
+            <maxHistory>30</maxHistory>
+        </rollingPolicy>
+        <encoder>
+            <pattern>%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <!-- Access Logs -->
+    <appender name="ACCESS" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>logs/access/access.log</file>
+        <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+            <fileNamePattern>logs/access/access.%d{yyyy-MM-dd}.log</fileNamePattern>
+            <maxHistory>30</maxHistory>
+        </rollingPolicy>
+        <encoder>
+            <pattern>%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <!-- System Logs -->
+    <appender name="SYSTEM" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>logs/system/system.log</file>
+        <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+            <fileNamePattern>logs/system/system.%d{yyyy-MM-dd}.log</fileNamePattern>
+            <maxHistory>30</maxHistory>
+        </rollingPolicy>
+        <encoder>
+            <pattern>%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <!-- Performance Logs -->
+    <appender name="PERFORMANCE" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>logs/performance/performance.log</file>
+        <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+            <fileNamePattern>logs/performance/performance.%d{yyyy-MM-dd}.log</fileNamePattern>
+            <maxHistory>30</maxHistory>
+        </rollingPolicy>
+        <encoder>
+            <pattern>%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <!-- Integration Logs -->
+    <appender name="INTEGRATION" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>logs/integration/integration.log</file>
+        <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+            <fileNamePattern>logs/integration/integration.%d{yyyy-MM-dd}.log</fileNamePattern>
+            <maxHistory>30</maxHistory>
+        </rollingPolicy>
+        <encoder>
+            <pattern>%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <!-- Transaction Logs -->
+    <appender name="TRANSACTION" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>logs/transaction/transaction.log</file>
+        <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+            <fileNamePattern>logs/transaction/transaction.%d{yyyy-MM-dd}.log</fileNamePattern>
+            <maxHistory>30</maxHistory>
+        </rollingPolicy>
+        <encoder>
+            <pattern>%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <!-- API Logs -->
+    <appender name="API" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>logs/api/api.log</file>
+        <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+            <fileNamePattern>logs/api/api.%d{yyyy-MM-dd}.log</fileNamePattern>
+            <maxHistory>30</maxHistory>
+        </rollingPolicy>
+        <encoder>
+            <pattern>%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <!-- Notification Logs -->
+    <appender name="NOTIFICATION" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>logs/notification/notification.log</file>
+        <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+            <fileNamePattern>logs/notification/notification.%d{yyyy-MM-dd}.log</fileNamePattern>
+            <maxHistory>30</maxHistory>
+        </rollingPolicy>
+        <encoder>
+            <pattern>%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <!-- ========== Logger Bindings ========== -->
+    <!-- ⚠️ NOTE: Each logger must reference a unique appender. 
+         You had ERRORLogger defined twice — removed duplicate. -->
+    <logger name="ecomm_backend.ecomm_backend.util.logging.ApplicationLogger" level="ERROR" additivity="true">
+        <appender-ref ref="APPLICATION"/>
+    </logger>
+
+    <logger name="ecomm_backend.ecomm_backend.util.logging.ERRORLogger" level="ERROR" additivity="true">
+        <appender-ref ref="ERROR_TEST"/>
+    </logger>
+
+    <logger name="ecomm_backend.ecomm_backend.util.logging.DatabaseFlywayLogger" level="DEBUG" additivity="true">
+        <appender-ref ref="DEBUG"/>
+    </logger>
+
+    <logger name="ecomm_backend.ecomm_backend.util.logging.SecurityLogger" level="ERROR" additivity="true">
+        <appender-ref ref="SECURITY"/>
+    </logger>
+
+    <logger name="ecomm_backend.ecomm_backend.util.logging.AuditLogger" level="ERROR" additivity="true">
+        <appender-ref ref="AUDIT"/>
+    </logger>
+
+    <logger name="ecomm_backend.ecomm_backend.util.logging.AccessLogger" level="ERROR" additivity="true">
+        <appender-ref ref="ACCESS"/>
+    </logger>
+
+    <logger name="ecomm_backend.ecomm_backend.util.logging.SystemLogger" level="ERROR" additivity="true">
+        <appender-ref ref="SYSTEM"/>
+    </logger>
+
+    <logger name="ecomm_backend.ecomm_backend.util.logging.PerformanceLogger" level="ERROR" additivity="true">
+        <appender-ref ref="PERFORMANCE"/>
+    </logger>
+
+    <logger name="ecomm_backend.ecomm_backend.util.logging.IntegrationLogger" level="ERROR" additivity="true">
+        <appender-ref ref="INTEGRATION"/>
+    </logger>
+
+    <logger name="ecomm_backend.ecomm_backend.util.logging.TransactionLogger" level="ERROR" additivity="true">
+        <appender-ref ref="TRANSACTION"/>
+    </logger>
+
+    <logger name="ecomm_backend.ecomm_backend.util.logging.ApiLogger" level="ERROR" additivity="true">
+        <appender-ref ref="API"/>
+    </logger>
+
+    <logger name="ecomm_backend.ecomm_backend.util.logging.NotificationLogger" level="ERROR" additivity="true">
+        <appender-ref ref="NOTIFICATION"/>
+    </logger>
+
+    <!-- Root Logger -->
+    <!-- ⚠️ NOTE: Root logger references only UNIQUE appenders. -->
+    <root level="ERROR">
+        <appender-ref ref="APPLICATION"/>
+        <appender-ref ref="ERROR_TEST"/>
+        <appender-ref ref="SYSTEM"/>
+        <appender-ref ref="SECURITY"/>
+        <appender-ref ref="AUDIT"/>
+        <appender-ref ref="ACCESS"/>
+        <appender-ref ref="PERFORMANCE"/>
+        <appender-ref ref="INTEGRATION"/>
+        <appender-ref ref="TRANSACTION"/>
+        <appender-ref ref="DEBUG"/>                                        
+        <appender-ref ref="API"/>
+        <appender-ref ref="NOTIFICATION"/>
+
+
+    </root>
+
+</configuration>

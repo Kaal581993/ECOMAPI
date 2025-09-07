@@ -1,0 +1,215 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration scan="true" scanPeriod="60 seconds">
+
+    <!-- ================== Shared Properties ================== -->
+    <!-- LOG_PATTERN: controls format of each log line -->
+    <property name="LOG_PATTERN" value="%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"/>
+    <!-- LOG_HOME: change this path if you want logs in a different folder -->
+    <property name="LOG_HOME" value="logs"/>
+
+    <!-- ================== Console Output ================== -->
+    <!-- Change <appender-ref ref="CONSOLE"/> in <root> if you don’t want console logs -->
+    <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>${LOG_PATTERN}</pattern>
+        </encoder>
+    </appender>
+
+    <!-- ================== File-based Appenders ================== -->
+    <!-- For each appender: 
+         - <file>: base log file 
+         - <fileNamePattern>: rolling pattern 
+         - Change <appender-ref> in <logger> or <root> depending on what logger should write to it -->
+
+    <!-- Application Logs -->
+    <appender name="APPLICATION" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>${LOG_HOME}/application/app.log</file>
+        <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+            <fileNamePattern>${LOG_HOME}/application/app.%d{yyyy-MM-dd}.log</fileNamePattern>
+            <maxHistory>30</maxHistory>
+        </rollingPolicy>
+        <encoder><pattern>${LOG_PATTERN}</pattern></encoder>
+    </appender>
+
+    <!-- Error Logs -->
+    <appender name="ERROR_MAIN" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>${LOG_HOME}/error/error.log</file>
+        <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+            <fileNamePattern>${LOG_HOME}/error/error.%d{yyyy-MM-dd}.log</fileNamePattern>
+            <maxHistory>30</maxHistory>
+        </rollingPolicy>
+        <encoder><pattern>${LOG_PATTERN}</pattern></encoder>
+    </appender>
+
+    <!-- System Logs -->
+    <appender name="SYSTEM" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>${LOG_HOME}/system/system.log</file>
+        <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+            <fileNamePattern>${LOG_HOME}/system/system.%d{yyyy-MM-dd}.log</fileNamePattern>
+            <maxHistory>30</maxHistory>
+        </rollingPolicy>
+        <encoder><pattern>${LOG_PATTERN}</pattern></encoder>
+    </appender>
+
+    <!-- Security Logs -->
+    <appender name="SECURITY" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>${LOG_HOME}/security/security.log</file>
+        <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+            <fileNamePattern>${LOG_HOME}/security/security.%d{yyyy-MM-dd}.log</fileNamePattern>
+            <maxHistory>30</maxHistory>
+        </rollingPolicy>
+        <encoder><pattern>${LOG_PATTERN}</pattern></encoder>
+    </appender>
+
+    <!-- Audit Logs -->
+    <appender name="AUDIT" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>${LOG_HOME}/audit/audit.log</file>
+        <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+            <fileNamePattern>${LOG_HOME}/audit/audit.%d{yyyy-MM-dd}.log</fileNamePattern>
+            <maxHistory>30</maxHistory>
+        </rollingPolicy>
+        <encoder><pattern>${LOG_PATTERN}</pattern></encoder>
+    </appender>
+
+    <!-- Access Logs -->
+    <appender name="ACCESS" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>${LOG_HOME}/access/access.log</file>
+        <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+            <fileNamePattern>${LOG_HOME}/access/access.%d{yyyy-MM-dd}.log</fileNamePattern>
+            <maxHistory>30</maxHistory>
+        </rollingPolicy>
+        <encoder><pattern>${LOG_PATTERN}</pattern></encoder>
+    </appender>
+
+    <!-- Transaction Logs -->
+    <appender name="TRANSACTION" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>${LOG_HOME}/transaction/transaction.log</file>
+        <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+            <fileNamePattern>${LOG_HOME}/transaction/transaction.%d{yyyy-MM-dd}.log</fileNamePattern>
+            <maxHistory>30</maxHistory>
+        </rollingPolicy>
+        <encoder><pattern>${LOG_PATTERN}</pattern></encoder>
+    </appender>
+
+    <!-- Performance Logs -->
+    <appender name="PERFORMANCE" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>${LOG_HOME}/performance/performance.log</file>
+        <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+            <fileNamePattern>${LOG_HOME}/performance/performance.%d{yyyy-MM-dd}.log</fileNamePattern>
+            <maxHistory>30</maxHistory>
+        </rollingPolicy>
+        <encoder><pattern>${LOG_PATTERN}</pattern></encoder>
+    </appender>
+
+    <!-- Debug Logs -->
+    <appender name="DEBUG" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>${LOG_HOME}/debug/debug.log</file>
+        <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+            <fileNamePattern>${LOG_HOME}/debug/debug.%d{yyyy-MM-dd}.log</fileNamePattern>
+            <maxHistory>30</maxHistory>
+        </rollingPolicy>
+        <encoder><pattern>${LOG_PATTERN}</pattern></encoder>
+    </appender>
+
+    <!-- Crash Logs -->
+    <appender name="CRASH" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>${LOG_HOME}/crash/crash.log</file>
+        <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+            <fileNamePattern>${LOG_HOME}/crash/crash.%d{yyyy-MM-dd}.log</fileNamePattern>
+            <maxHistory>30</maxHistory>
+        </rollingPolicy>
+        <encoder><pattern>${LOG_PATTERN}</pattern></encoder>
+    </appender>
+
+    <!-- DB Error Logs -->
+    <appender name="DB_ERROR_FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>${LOG_HOME}/db-errors.log</file>
+        <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+            <fileNamePattern>${LOG_HOME}/db-errors.%d{yyyy-MM-dd}.log</fileNamePattern>
+            <maxHistory>30</maxHistory>
+        </rollingPolicy>
+        <encoder><pattern>${LOG_PATTERN}</pattern></encoder>
+    </appender>
+
+    <!-- Integration Logs -->
+    <appender name="INTEGRATION" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>${LOG_HOME}/integration/integration.log</file>
+        <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+            <fileNamePattern>${LOG_HOME}/integration/integration.%d{yyyy-MM-dd}.log</fileNamePattern>
+            <maxHistory>30</maxHistory>
+        </rollingPolicy>
+        <encoder><pattern>${LOG_PATTERN}</pattern></encoder>
+    </appender>
+
+    <!-- ================== Logger Bindings ================== -->
+    <!-- Change "level" depending on what you want written -->
+    <!-- Change <appender-ref ref="X"/> to direct output to a specific file -->
+
+    <logger name="ecomm_backend.ecomm_backend.util.logging.ApplicationLogger" level="DEBUG" additivity="true">
+        <appender-ref ref="APPLICATION"/> <!-- Change to SYSTEM/SECURITY/etc. if needed -->
+    </logger>
+
+    <logger name="ecomm_backend.ecomm_backend.util.logging.ErrorLogger" level="ERROR" additivity="true">
+        <appender-ref ref="ERROR_MAIN"/> <!-- Only errors go here -->
+    </logger>
+
+    <logger name="ecomm_backend.ecomm_backend.util.logging.SystemLogger" level="ERROR" additivity="true">
+        <appender-ref ref="SYSTEM"/>
+    </logger>
+
+    <logger name="ecomm_backend.ecomm_backend.util.logging.SecurityLogger" level="ERROR" additivity="true">
+        <appender-ref ref="SECURITY"/>
+    </logger>
+
+    <logger name="ecomm_backend.ecomm_backend.util.logging.AuditLogger" level="ERROR" additivity="true">
+        <appender-ref ref="AUDIT"/>
+    </logger>
+
+    <logger name="ecomm_backend.ecomm_backend.util.logging.AccessLogger" level="ERROR" additivity="true">
+        <appender-ref ref="ACCESS"/>
+    </logger>
+
+    <logger name="ecomm_backend.ecomm_backend.util.logging.TransactionLogger" level="ERROR" additivity="true">
+        <appender-ref ref="TRANSACTION"/>
+    </logger>
+
+    <logger name="ecomm_backend.ecomm_backend.util.logging.PerformanceLogger" level="INFO" additivity="true">
+        <appender-ref ref="PERFORMANCE"/>
+    </logger>
+
+    <logger name="ecomm_backend.ecomm_backend.util.logging.DebugLogger" level="DEBUG" additivity="true">
+        <appender-ref ref="DEBUG"/> <!-- Enable when debugging -->
+    </logger>
+
+    <logger name="ecomm_backend.ecomm_backend.util.logging.CrashLogger" level="ERROR" additivity="true">
+        <appender-ref ref="CRASH"/> <!-- For critical failures -->
+    </logger>
+
+    <logger name="ecomm_backend.ecomm_backend.util.logging.IntegrationLogger" level="ERROR" additivity="true">
+        <appender-ref ref="INTEGRATION"/>
+    </logger>
+
+    <logger name="DB_LOGGER" level="ERROR" additivity="true">
+        <appender-ref ref="DB_ERROR_FILE"/> <!-- Database-related errors -->
+    </logger>
+
+    <!-- ================== Root Logger ================== -->
+    <!-- Controls default behavior if no logger is matched -->
+    <!-- Change <appender-ref> here if you want ALL logs to go to that file -->
+    <root level="ERROR">
+        <appender-ref ref="CONSOLE"/>
+        <appender-ref ref="APPLICATION"/>
+        <appender-ref ref="DB_ERROR_FILE"/>
+        <appender-ref ref="ERROR_MAIN"/>
+        <appender-ref ref="SYSTEM"/>
+        <appender-ref ref="SECURITY"/>
+        <appender-ref ref="AUDIT"/>
+        <appender-ref ref="ACCESS"/>
+        <appender-ref ref="TRANSACTION"/>
+        <appender-ref ref="PERFORMANCE"/>
+        <appender-ref ref="DEBUG"/>
+        <appender-ref ref="CRASH"/>
+        <appender-ref ref="INTEGRATION"/>
+    </root>
+
+</configuration>

@@ -1,0 +1,1 @@
+[WARNING] /home/kaal/Documents/Project Prototype/ecommAPI/ecomm-backend/src/main/java/ecomm_backend/ecomm_backend/mapper/OrderMapper.java:[82,11] Unmapped target properties: "createdBy, createdAt, modifiedBy, modifiedAt".

@@ -1,0 +1,152 @@
+-- Suggestion: ALTER TABLE users ADD lastLoginAt <TYPE>;
+-- Suggestion: ALTER TABLE user_roles ADD user <TYPE>;
+-- Suggestion: ALTER TABLE user_roles ADD role <TYPE>;
+-- Suggestion: ALTER TABLE roles ADD id <TYPE>;
+-- Suggestion: ALTER TABLE permissions ADD createdAt <TYPE>;
+-- Suggestion: ALTER TABLE permissions ADD createdBy <TYPE>;
+-- Suggestion: ALTER TABLE permissions ADD modifiedAt <TYPE>;
+-- Suggestion: ALTER TABLE permissions ADD modifiedBy <TYPE>;
+-- Suggestion: ALTER TABLE role_permissions ADD role <TYPE>;
+-- Suggestion: ALTER TABLE role_permissions ADD permission <TYPE>;
+-- Suggestion: ALTER TABLE role_permissions ADD createdBy <TYPE>;
+-- Suggestion: ALTER TABLE role_permissions ADD modifiedBy <TYPE>;
+-- Suggestion: ALTER TABLE role_permissions ADD createdAt <TYPE>;
+-- Suggestion: ALTER TABLE role_permissions ADD updatedAt <TYPE>;
+-- Suggestion: ALTER TABLE product_sub_categories ADD category <TYPE>;
+-- Suggestion: ALTER TABLE products ADD taxClass <TYPE>;
+-- Suggestion: ALTER TABLE products ADD category <TYPE>;
+-- Suggestion: ALTER TABLE products ADD subCategory <TYPE>;
+-- Suggestion: ALTER TABLE product_images ADD product <TYPE>;
+-- Suggestion: ALTER TABLE product_images ADD altText <TYPE>;
+-- Suggestion: ALTER TABLE spec_headers ADD product <TYPE>;
+-- Suggestion: ALTER TABLE spec_items ADD product <TYPE>;
+-- Suggestion: ALTER TABLE spec_items ADD header <TYPE>;
+-- Suggestion: ALTER TABLE spec_items ADD key <TYPE>;
+-- Suggestion: ALTER TABLE spec_items ADD value <TYPE>;
+-- Suggestion: ALTER TABLE spec_items ADD specKey <TYPE>;
+-- Suggestion: ALTER TABLE spec_items ADD specValue <TYPE>;
+-- Suggestion: ALTER TABLE orders ADD customerId <TYPE>;
+-- Suggestion: ALTER TABLE carts ADD user <TYPE>;
+-- Suggestion: ALTER TABLE carts ADD items <TYPE>;
+-- Suggestion: ALTER TABLE order_items ADD order <TYPE>;
+-- Suggestion: ALTER TABLE order_items ADD product <TYPE>;
+-- Suggestion: ALTER TABLE order_items ADD unitPrice <TYPE>;
+-- Suggestion: ALTER TABLE order_items ADD totalPrice <TYPE>;
+-- Suggestion: ALTER TABLE invoices ADD invoiceNumber <TYPE>;
+-- Suggestion: ALTER TABLE invoices ADD invoiceDate <TYPE>;
+-- Suggestion: ALTER TABLE invoices ADD totalAmount <TYPE>;
+-- Suggestion: ALTER TABLE payments ADD invoice <TYPE>;
+-- Suggestion: ALTER TABLE payments ADD paymentDate <TYPE>;
+-- Suggestion: ALTER TABLE customers ADD user <TYPE>;
+-- Suggestion: ALTER TABLE customers ADD firstName <TYPE>;
+-- Suggestion: ALTER TABLE customers ADD lastName <TYPE>;
+-- Suggestion: ALTER TABLE customers ADD phoneNumber <TYPE>;
+-- Suggestion: Consider dropping enabled from users if not needed in entity
+-- Suggestion: Consider dropping last_login_at from users if not needed in entity
+-- Suggestion: Consider dropping created_at from users if not needed in entity
+-- Suggestion: Consider dropping modified_by from users if not needed in entity
+-- Suggestion: Consider dropping modified_at from users if not needed in entity
+-- Suggestion: Consider dropping role_id from roles if not needed in entity
+-- Suggestion: Consider dropping created_at from roles if not needed in entity
+-- Suggestion: Consider dropping modified_by from roles if not needed in entity
+-- Suggestion: Consider dropping modified_at from roles if not needed in entity
+-- Suggestion: Consider dropping created_at from permissions if not needed in entity
+-- Suggestion: Consider dropping modified_by from permissions if not needed in entity
+-- Suggestion: Consider dropping modified_at from permissions if not needed in entity
+-- Suggestion: Consider dropping id from user_role if not needed in entity
+-- Suggestion: Consider dropping user from user_role if not needed in entity
+-- Suggestion: Consider dropping role from user_role if not needed in entity
+-- Suggestion: Consider dropping constraint from user_role if not needed in entity
+-- Suggestion: Consider dropping id from role_permission if not needed in entity
+-- Suggestion: Consider dropping role from role_permission if not needed in entity
+-- Suggestion: Consider dropping permission from role_permission if not needed in entity
+-- Suggestion: Consider dropping constraint from role_permission if not needed in entity
+-- Suggestion: Consider dropping tax_class from products if not needed in entity
+-- Suggestion: Consider dropping active from products if not needed in entity
+-- Suggestion: Consider dropping category_id from products if not needed in entity
+-- Suggestion: Consider dropping sub_category_id from products if not needed in entity
+-- Suggestion: Consider dropping created_at from products if not needed in entity
+-- Suggestion: Consider dropping updated_at from products if not needed in entity
+-- Suggestion: Consider dropping customer_id from orders if not needed in entity
+-- Suggestion: Consider dropping updated_at from orders if not needed in entity
+-- Suggestion: Consider dropping created_by from orders if not needed in entity
+-- Suggestion: Consider dropping updated_by from orders if not needed in entity
+-- Suggestion: Consider dropping order_id from order_items if not needed in entity
+-- Suggestion: Consider dropping product_id from order_items if not needed in entity
+-- Suggestion: Consider dropping unit_price from order_items if not needed in entity
+-- Suggestion: Consider dropping total_price from order_items if not needed in entity
+-- Suggestion: Consider dropping updated_at from order_items if not needed in entity
+-- Suggestion: Consider dropping created_by from order_items if not needed in entity
+-- Suggestion: Consider dropping updated_by from order_items if not needed in entity
+-- Suggestion: Consider dropping constraint from order_items if not needed in entity
+-- Suggestion: Consider dropping invoice_id from payments if not needed in entity
+-- Suggestion: Consider dropping payment_date from payments if not needed in entity
+-- Suggestion: Consider dropping status from payments if not needed in entity
+-- Suggestion: Consider dropping created_at from payments if not needed in entity
+-- Suggestion: Consider dropping updated_at from payments if not needed in entity
+-- Suggestion: Consider dropping created_by from payments if not needed in entity
+-- Suggestion: Consider dropping updated_by from payments if not needed in entity
+-- Suggestion: Consider dropping constraint from payments if not needed in entity
+-- Suggestion: Consider dropping user_id from user_roles if not needed in entity
+-- Suggestion: Consider dropping role_id from user_roles if not needed in entity
+-- Suggestion: Consider dropping created_by from user_roles if not needed in entity
+-- Suggestion: Consider dropping created_at from user_roles if not needed in entity
+-- Suggestion: Consider dropping modified_by from user_roles if not needed in entity
+-- Suggestion: Consider dropping modified_at from user_roles if not needed in entity
+-- Suggestion: Consider dropping constraint from user_roles if not needed in entity
+-- Suggestion: Consider dropping active from product_categories if not needed in entity
+-- Suggestion: Consider dropping created_at from product_categories if not needed in entity
+-- Suggestion: Consider dropping updated_at from product_categories if not needed in entity
+-- Suggestion: Consider dropping constraint from product_categories if not needed in entity
+-- Suggestion: Consider dropping product_id from product_images if not needed in entity
+-- Suggestion: Consider dropping alt_text from product_images if not needed in entity
+-- Suggestion: Consider dropping sort_order from product_images if not needed in entity
+-- Suggestion: Consider dropping created_at from product_images if not needed in entity
+-- Suggestion: Consider dropping updated_at from product_images if not needed in entity
+-- Suggestion: Consider dropping constraint from product_images if not needed in entity
+-- Suggestion: Consider dropping product_id from spec_headers if not needed in entity
+-- Suggestion: Consider dropping sort_order from spec_headers if not needed in entity
+-- Suggestion: Consider dropping created_at from spec_headers if not needed in entity
+-- Suggestion: Consider dropping updated_at from spec_headers if not needed in entity
+-- Suggestion: Consider dropping constraint from spec_headers if not needed in entity
+-- Suggestion: Consider dropping product_id from spec_items if not needed in entity
+-- Suggestion: Consider dropping header_id from spec_items if not needed in entity
+-- Suggestion: Consider dropping spec_key from spec_items if not needed in entity
+-- Suggestion: Consider dropping spec_value from spec_items if not needed in entity
+-- Suggestion: Consider dropping sort_order from spec_items if not needed in entity
+-- Suggestion: Consider dropping created_at from spec_items if not needed in entity
+-- Suggestion: Consider dropping updated_at from spec_items if not needed in entity
+-- Suggestion: Consider dropping constraint from spec_items if not needed in entity
+-- Suggestion: Consider dropping updated_at from carts if not needed in entity
+-- Suggestion: Consider dropping created_by from carts if not needed in entity
+-- Suggestion: Consider dropping updated_by from carts if not needed in entity
+-- Suggestion: Consider dropping category_id from product_sub_categories if not needed in entity
+-- Suggestion: Consider dropping active from product_sub_categories if not needed in entity
+-- Suggestion: Consider dropping created_at from product_sub_categories if not needed in entity
+-- Suggestion: Consider dropping updated_at from product_sub_categories if not needed in entity
+-- Suggestion: Consider dropping constraint from product_sub_categories if not needed in entity
+-- Suggestion: Consider dropping invoice_number from invoices if not needed in entity
+-- Suggestion: Consider dropping invoice_date from invoices if not needed in entity
+-- Suggestion: Consider dropping total_amount from invoices if not needed in entity
+-- Suggestion: Consider dropping created_at from invoices if not needed in entity
+-- Suggestion: Consider dropping updated_at from invoices if not needed in entity
+-- Suggestion: Consider dropping created_by from invoices if not needed in entity
+-- Suggestion: Consider dropping updated_by from invoices if not needed in entity
+-- Suggestion: Consider dropping first_name from customers if not needed in entity
+-- Suggestion: Consider dropping last_name from customers if not needed in entity
+-- Suggestion: Consider dropping phone_number from customers if not needed in entity
+-- Suggestion: Consider dropping updated_at from customers if not needed in entity
+-- Suggestion: Consider dropping created_by from customers if not needed in entity
+-- Suggestion: Consider dropping updated_by from customers if not needed in entity
+-- Suggestion: Consider dropping constraint from customers if not needed in entity
+-- Suggestion: Consider dropping role_id from role_permissions if not needed in entity
+-- Suggestion: Consider dropping permission_id from role_permissions if not needed in entity
+-- Suggestion: Consider dropping created_at from role_permissions if not needed in entity
+-- Suggestion: Consider dropping modified_by from role_permissions if not needed in entity
+-- Suggestion: Consider dropping modified_at from role_permissions if not needed in entity
+-- Suggestion: Consider dropping constraint from role_permissions if not needed in entity
+-- Suggestion: ALTER TABLE product_categories MODIFY id /* Entity=Long, SQL=BIGINT */
+-- Suggestion: ALTER TABLE products MODIFY id /* Entity=Long, SQL=BIGINT */
+-- Suggestion: ALTER TABLE product_images MODIFY id /* Entity=Long, SQL=BIGINT */
+-- Suggestion: ALTER TABLE orders MODIFY id /* Entity=Long, SQL=BIGINT */
+-- Suggestion: ALTER TABLE carts MODIFY id /* Entity=Long, SQL=BIGINT */

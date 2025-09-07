@@ -1,0 +1,260 @@
+{
+  "missing_in_sql": {
+    "users": [
+      "lastLoginAt"
+    ],
+    "user_roles": [
+      "user",
+      "role"
+    ],
+    "roles": [
+      "id"
+    ],
+    "permissions": [
+      "createdAt",
+      "createdBy",
+      "modifiedAt",
+      "modifiedBy"
+    ],
+    "role_permissions": [
+      "role",
+      "permission",
+      "createdBy",
+      "modifiedBy",
+      "createdAt",
+      "updatedAt"
+    ],
+    "product_sub_categories": [
+      "category"
+    ],
+    "products": [
+      "taxClass",
+      "category",
+      "subCategory"
+    ],
+    "product_images": [
+      "product",
+      "altText"
+    ],
+    "spec_headers": [
+      "product"
+    ],
+    "spec_items": [
+      "product",
+      "header",
+      "key",
+      "value",
+      "specKey",
+      "specValue"
+    ],
+    "orders": [
+      "customerId"
+    ],
+    "carts": [
+      "user",
+      "items"
+    ],
+    "order_items": [
+      "order",
+      "product",
+      "unitPrice",
+      "totalPrice"
+    ],
+    "invoices": [
+      "invoiceNumber",
+      "invoiceDate",
+      "totalAmount"
+    ],
+    "payments": [
+      "invoice",
+      "paymentDate"
+    ],
+    "customers": [
+      "user",
+      "firstName",
+      "lastName",
+      "phoneNumber"
+    ]
+  },
+  "missing_in_entity": {
+    "users": [
+      "enabled",
+      "last_login_at",
+      "created_at",
+      "modified_by",
+      "modified_at"
+    ],
+    "roles": [
+      "role_id",
+      "created_at",
+      "modified_by",
+      "modified_at"
+    ],
+    "permissions": [
+      "created_at",
+      "modified_by",
+      "modified_at"
+    ],
+    "user_role": [
+      "id",
+      "user",
+      "role",
+      "constraint"
+    ],
+    "role_permission": [
+      "id",
+      "role",
+      "permission",
+      "constraint"
+    ],
+    "products": [
+      "tax_class",
+      "active",
+      "category_id",
+      "sub_category_id",
+      "created_at",
+      "updated_at"
+    ],
+    "orders": [
+      "customer_id",
+      "updated_at",
+      "created_by",
+      "updated_by"
+    ],
+    "order_items": [
+      "order_id",
+      "product_id",
+      "unit_price",
+      "total_price",
+      "updated_at",
+      "created_by",
+      "updated_by",
+      "constraint"
+    ],
+    "payments": [
+      "invoice_id",
+      "payment_date",
+      "status",
+      "created_at",
+      "updated_at",
+      "created_by",
+      "updated_by",
+      "constraint"
+    ],
+    "user_roles": [
+      "user_id",
+      "role_id",
+      "created_by",
+      "created_at",
+      "modified_by",
+      "modified_at",
+      "constraint"
+    ],
+    "product_categories": [
+      "active",
+      "created_at",
+      "updated_at",
+      "constraint"
+    ],
+    "product_images": [
+      "product_id",
+      "alt_text",
+      "sort_order",
+      "created_at",
+      "updated_at",
+      "constraint"
+    ],
+    "spec_headers": [
+      "product_id",
+      "sort_order",
+      "created_at",
+      "updated_at",
+      "constraint"
+    ],
+    "spec_items": [
+      "product_id",
+      "header_id",
+      "spec_key",
+      "spec_value",
+      "sort_order",
+      "created_at",
+      "updated_at",
+      "constraint"
+    ],
+    "carts": [
+      "updated_at",
+      "created_by",
+      "updated_by"
+    ],
+    "product_sub_categories": [
+      "category_id",
+      "active",
+      "created_at",
+      "updated_at",
+      "constraint"
+    ],
+    "invoices": [
+      "invoice_number",
+      "invoice_date",
+      "total_amount",
+      "created_at",
+      "updated_at",
+      "created_by",
+      "updated_by"
+    ],
+    "customers": [
+      "first_name",
+      "last_name",
+      "phone_number",
+      "updated_at",
+      "created_by",
+      "updated_by",
+      "constraint"
+    ],
+    "role_permissions": [
+      "role_id",
+      "permission_id",
+      "created_at",
+      "modified_by",
+      "modified_at",
+      "constraint"
+    ]
+  },
+  "type_mismatches": {
+    "product_categories": [
+      [
+        "id",
+        "Long",
+        "BIGINT"
+      ]
+    ],
+    "products": [
+      [
+        "id",
+        "Long",
+        "BIGINT"
+      ]
+    ],
+    "product_images": [
+      [
+        "id",
+        "Long",
+        "BIGINT"
+      ]
+    ],
+    "orders": [
+      [
+        "id",
+        "Long",
+        "BIGINT"
+      ]
+    ],
+    "carts": [
+      [
+        "id",
+        "Long",
+        "BIGINT"
+      ]
+    ]
+  }
+}

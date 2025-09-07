@@ -1,0 +1,99 @@
+ed/*
+ * File: ProductIntegrationTest.java
+ * Location: src/main/java/ecomm_backend/ecomm_backend/integration
+ * Purpose: Basic product CRUD and search/filter tests.
+ */
+
+package ecomm_backend.ecomm_backend.integration;
+
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.security.test.context.support.WithMockUser;
+import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.http.MediaType;
+import ecomm_backend.ecomm_backend.BaseIntegrationTest;
+import org.springframework.test.context.TestPropertySource;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import ecomm_backend.ecomm_backend.util.logging.ApplicationLogger;
+import ecomm_backend.ecomm_backend.util.logging.ErrorLogger;
+import ecomm_backend.ecomm_backend.util.logging.PerformanceLogger;
+import java.math.BigDecimal;
+
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
+
+
+@SpringBootTest
+@AutoConfigureMockMvc
+@TestPropertySource(properties = {
+    "spring.datasource.url=jdbc:h2:mem:testdb",
+    "spring.datasource.driverClassName=org.h2.Driver",
+    "spring.datasource.username=sa",
+    "spring.datasource.password=password",
+    "spring.jpa.database-platform=org.hibernate.dialect.H2Dialect",
+    "jwt.secret=secret",
+    "jwt.expiration=86400000",
+    "spring.jpa.hibernate.ddl-auto=create-drop",
+    "spring.flyway.enabled=false"
+})
+/**
+ * ProductIntegrationTest
+ * Simple product creation and list tests against /api/products
+ */
+public class ProductIntegrationTest extends BaseIntegrationTest {
+
+    @Autowired
+    private MockMvc mockMvc;
+
+    @Autowired
+    private ObjectMapper mapper;
+
+    @Autowired
+    private ApplicationLogger appLogger;
+
+    @Autowired
+    private PerformanceLogger perfLogger;
+
+    @Autowired
+    private ErrorLogger errorLogger;
+
+    /**
+     * Create a product using minimal payload. Adjust field names if your DTO differs.
+     */
+    @Test
+    void testCreateProduct() throws Exception {
+        var product = new java.util.HashMap<String, Object>();
+        product.put("sku", "SKU-001");
+        product.put("name", "Integration Product");
+        product.put("description", "Test product for integration");
+        product.put("price", BigDecimal.valueOf(19.99));
+        product.put("categoryId", 1); // ensure category 1 exists via DataInitializer
+
+        String json = mapper.writeValueAsString(product);
+
+        mockMvc.perform(post("/api/products")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(json))
+                .andExpect(status().is2xxSuccessful());
+
+        appLogger.info("ProductIntegrationTest.testCreateProduct created SKU-001");
+    }
+
+    /**
+     * List or search products.
+     */
+    @Test
+    void testListProducts() throws Exception {
+        long start = System.currentTimeMillis();
+        mockMvc.perform(get("/api/products")
+                .contentType(MediaType.APPLICATION_JSON))
+                .andExpect(status().isOk());
+        long end = System.currentTimeMillis();
+
+        perfLogger.record(String.format("Product list endpoint responded in %d ms", (end - start)));
+        appLogger.info("ProductIntegrationTest.testListProducts executed");
+    }
+}
