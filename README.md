@@ -1,6 +1,6 @@
 # 🛒 Ecomm Backend API
 
-An **enterprise-grade Ecommerce REST API** built with **Spring Boot 3.5.x**, **Java 21**, **Oracle 23ai**, and **Gradle**.  
+An **enterprise-grade Ecommerce REST API** built with **Spring Boot 3.5.x**, **Java 21**, **Oracle 23ai**, and **Maven**.  
 The project is designed for **scalability, modularity, and observability** with proper logging, DTO mapping, testing, and database migrations.
 
 ---
@@ -13,7 +13,7 @@ The project is designed for **scalability, modularity, and observability** with 
 - **Logging** → Logback (separate daily-rolling log files)
 - **Migrations** → Flyway
 - **DTO Mapping** → MapStruct
-- **Build Tool** → Gradle
+- **Build Tool** → Maven
 - **Testing** → JUnit 5 + SpringBootTest + MockMvc
 - **Docs** → Swagger UI
 
@@ -191,7 +191,7 @@ Run migrations:
 
 bash
 Copy code
-./gradlew flywayMigrate
+./mvn fywing -X
 Rollback (manual via rollback scripts):
 
 sql
@@ -239,18 +239,18 @@ PaymentIntegrationTest.java → payment + invoice flow
 
 Run tests:
 
-./gradlew clean test
+./mvn clean test
 
 📌 CLI Database Utilities
 
 Run schema initialization (if Flyway disabled):
 
-./gradlew bootRun --args="--cli.db.init=true"
+./mvn bootRun --args="--cli.db.init=true"
 
 
 Run custom DB commands:
 
-./gradlew bootRun --args="--cli.db.command=alter-table"
+./mvn bootRun --args="--cli.db.command=alter-table"
 
 
 Credentials stored securely in:
@@ -274,7 +274,7 @@ spring.datasource.password=StrongPassword123
 
 ⏳ Monitoring & Metrics → Grafana + Prometheus
 
-👤 Author
+👤 Author: Viral Prajapati
 
 Viral Prajapati
 📅 Started: 2025
@@ -283,10 +283,10 @@ Viral Prajapati
 🚀 How to Run
 1. Clean & rebuild
 
-./gradlew clean build
+./mvn clean build
 
 2. Run the App:
-./gradlew bootRun
+./mvn bootRun
 
 
 3. Verify Swagger
@@ -304,7 +304,7 @@ bash
 
 Method 2: Using Java JAR
 cd ecomm-backend
-mvn clean package
+mvn clean install
 java -jar target/ecomm-backend-0.0.1-SNAPSHOT.jar
 
 bash
